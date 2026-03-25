@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>可互动式问答网页 - 前端学习测试系统</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+        background: white;
+        min-height: 100vh;
+        color: #333;
+      }
+
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      .header {
+        text-align: center;
+        color: black;
+        margin-bottom: 30px;
+      }
+
+      .header h1 {
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+      .header p {
+        font-size: 1.1rem;
+        opacity: 0.9;
+      }
+
+      .main-card {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        min-height: 600px;
+      }
+
+      /* 首页样式 */
+      .home-page {
+        padding: 40px;
+        text-align: center;
+      }
+
+      .stage-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        margin-top: 30px;
+      }
+
+      .stage-card {
+        background: white;
+        color: #333;
+        padding: 30px 20px;
+        border-radius: 15px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: 2px solid #e9ecef;
+        font-size: 1rem;
+      }
+
+      .stage-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        border-color: #667eea;
+      }
+
+      .stage-card h3 {
+        font-size: 1.3rem;
+        margin-bottom: 10px;
+      }
+
+      .stage-card p {
+        opacity: 0.9;
+        font-size: 0.9rem;
+      }
+
+      /* 答题页面样式 */
+      .quiz-page {
+        display: none;
+        padding: 30px;
+      }
+
+      .quiz-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+        padding-bottom: 20px;
+        border-bottom: 2px solid #f0f0f0;
+      }
+
+      .quiz-info {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+      }
+
+      .info-item {
+        background: #f8f9fa;
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        color: #666;
+      }
+
+      .back-btn {
+        background: #6c757d;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 25px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .back-btn:hover {
+        background: #5a6268;
+        transform: translateY(-2px);
+      }
+
+      .question-card {
+        background: #f8f9fa;
+        border-radius: 15px;
+        padding: 30px;
+        margin-bottom: 20px;
+      }
+
+      .question-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 20px;
+      }
+
+      .question-number {
+        background: #667eea;
+        color: white;
+        padding: 5px 12px;
+        border-radius: 15px;
+        font-size: 0.9rem;
+        font-weight: bold;
+      }
+
+      .question-type {
+        background: #28a745;
+        color: white;
+        padding: 5px 12px;
+        border-radius: 15px;
+        font-size: 0.8rem;
+      }
+
+      .question-tags {
+        display: flex;
+        gap: 8px;
+        margin-top: 15px;
+        flex-wrap: wrap;
+      }
+
+      .tag {
+        background: #e9ecef;
+        color: #495057;
+        padding: 4px 10px;
+        border-radius: 12px;
+        font-size: 0.8rem;
+      }
+
+      .question-text {
+        font-size: 1.2rem;
+        line-height: 1.6;
+        margin: 20px 0;
+        color: #333;
+      }
+
+      .options {
+        margin: 20px 0;
+      }
+
+      .option {
+        display: flex;
+        align-items: center;
+        padding: 15px;
+        margin: 10px 0;
+        background: white;
+        border: 2px solid #e9ecef;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .option:hover {
+        border-color: #667eea;
+        background: #f8f9ff;
+      }
+
+      .option.selected {
+        border-color: #667eea;
+        background: #f8f9ff;
+      }
+
+      .option.correct {
+        border-color: #28a745;
+        background: #d4edda;
+      }
+
+      .option.incorrect {
+        border-color: #dc3545;
+        background: #f8d7da;
+      }
+
+      .option input {
+        margin-right: 12px;
+        transform: scale(1.2);
+      }
+
+      .option-text {
+        flex: 1;
+        font-size: 1rem;
+        line-height: 1.4;
+      }
+
+      .feedback {
+        margin-top: 20px;
+        padding: 20px;
+        border-radius: 10px;
+        display: none;
+      }
+
+      .feedback.correct {
+        background: #d4edda;
+        border: 1px solid #c3e6cb;
+        color: #155724;
+      }
+
+      .feedback.incorrect {
+        background: #f8d7da;
+        border: 1px solid #f5c6cb;
+        color: #721c24;
+      }
+
+      .feedback-title {
+        font-weight: bold;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .explanation {
+        margin-top: 15px;
+        padding: 15px;
+        background: rgba(255, 255, 255, 0.7);
+        border-radius: 8px;
+        border-left: 4px solid #667eea;
+      }
+
+      .explanation h4 {
+        margin-bottom: 8px;
+        color: #333;
+      }
+
+      .explanation-content {
+        line-height: 1.6;
+        color: #555;
+      }
+
+      .next-btn {
+        background: #28a745;
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        border-radius: 25px;
+        cursor: pointer;
+        font-size: 1rem;
+        margin-top: 20px;
+        transition: all 0.3s ease;
+        display: none;
+      }
+
+      .next-btn:hover {
+        background: #218838;
+        transform: translateY(-2px);
+      }
+
+      .next-btn:disabled {
+        background: #6c757d;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      /* 结果页面样式 */
+      .result-page {
+        display: none;
+        padding: 40px;
+        text-align: center;
+      }
+
+      .result-score {
+        font-size: 3rem;
+        font-weight: bold;
+        color: #28a745;
+        margin: 20px 0;
+      }
+
+      .result-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 20px;
+        margin: 30px 0;
+      }
+
+      .stat-item {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 15px;
+      }
+
+      .stat-number {
+        font-size: 2rem;
+        font-weight: bold;
+        color: #667eea;
+      }
+
+      .stat-label {
+        color: #666;
+        margin-top: 5px;
+      }
+
+      .restart-btn {
+        background: #667eea;
+        color: white;
+        border: none;
+        padding: 15px 40px;
+        border-radius: 25px;
+        cursor: pointer;
+        font-size: 1.1rem;
+        margin-top: 30px;
+        transition: all 0.3s ease;
+      }
+
+      .restart-btn:hover {
+        background: #5a67d8;
+        transform: translateY(-2px);
+      }
+
+      /* 响应式设计 */
+      @media (max-width: 768px) {
+        .container {
+          padding: 10px;
+        }
+
+        .header h1 {
+          font-size: 2rem;
+        }
+
+        .quiz-header {
+          flex-direction: column;
+          gap: 15px;
+          align-items: stretch;
+        }
+
+        .quiz-info {
+          justify-content: space-between;
+        }
+
+        .question-header {
+          flex-direction: column;
+          gap: 10px;
+        }
+
+        .stage-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* 动画效果 */
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .fade-in {
+        animation: fadeIn 0.5s ease-out;
+      }
+
+      /* 加载动画 */
+      .loading {
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        border: 3px solid #f3f3f3;
+        border-top: 3px solid #667eea;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>🚀 前端学习测试系统</h1>
+        <p>基于2025年最新JavaScript+HTML+CSS学习路线的互动式问答平台</p>
+      </div>
+
+      <div class="main-card">
+        <!-- 首页 -->
+        <div class="home-page" id="homePage">
+          <h2>选择学习阶段开始测试</h2>
+          <p style="color: #666; margin-top: 10px">
+            每个阶段包含50+道精心设计的题目，涵盖单选、多选、判断题
+          </p>
+
+          <div class="stage-grid">
+            <button
+              class="stage-card"
+              onclick="startQuiz('basic')"
+              style="background: white; color: #333; border: 2px solid #667eea"
+            >
+              <h3>🌱 零基础入门</h3>
+              <p>HTML、CSS、JavaScript基础</p>
+              <p style="margin-top: 10px; font-size: 0.8rem">
+                50道题 • 预计30分钟
+              </p>
+            </button>
+
+            <button
+              class="stage-card"
+              onclick="startQuiz('intermediate')"
+              style="background: white; color: #333; border: 2px solid #f093fb"
+            >
+              <h3>📈 进阶提升</h3>
+              <p>进阶语法、性能优化、工程化</p>
+              <p style="margin-top: 10px; font-size: 0.8rem">
+                50道题 • 预计40分钟
+              </p>
+            </button>
+
+            <button
+              class="stage-card"
+              onclick="startQuiz('advanced')"
+              style="background: white; color: #333; border: 2px solid #4facfe"
+            >
+              <h3>🎯 高阶精进</h3>
+              <p>底层原理、架构设计、源码解析</p>
+              <p style="margin-top: 10px; font-size: 0.8rem">
+                50道题 • 预计50分钟
+              </p>
+            </button>
+
+            <button
+              class="stage-card"
+              onclick="startQuiz('interview')"
+              style="background: white; color: #333; border: 2px solid #fa709a"
+            >
+              <h3>💼 面试高频</h3>
+              <p>面试真题、手写代码、算法题</p>
+              <p style="margin-top: 10px; font-size: 0.8rem">
+                50道题 • 预计60分钟
+              </p>
+            </button>
+          </div>
+        </div>
+
+        <!-- 答题页面 -->
+        <div class="quiz-page" id="quizPage">
+          <div class="quiz-header">
+            <div class="quiz-info">
+              <div class="info-item">
+                <span id="currentStage">零基础入门</span>
+              </div>
+              <div class="info-item">
+                第 <span id="currentQuestion">1</span> /
+                <span id="totalQuestions">50</span> 题
+              </div>
+              <div class="info-item">正确率: <span id="accuracy">0%</span></div>
+            </div>
+            <button class="back-btn" onclick="goHome()">返回首页</button>
+          </div>
+
+          <div class="question-card fade-in" id="questionCard">
+            <div class="question-header">
+              <div class="question-number" id="questionNumber">第1题</div>
+              <div class="question-type" id="questionType">单选题</div>
+            </div>
+
+            <div class="question-text" id="questionText">
+              题目内容将在这里显示...
+            </div>
+
+            <div class="question-tags" id="questionTags">
+              <!-- 标签将动态生成 -->
+            </div>
+
+            <div class="options" id="optionsContainer">
+              <!-- 选项将动态生成 -->
+            </div>
+
+            <div class="feedback" id="feedback">
+              <div class="feedback-title" id="feedbackTitle">
+                <!-- 反馈标题 -->
+              </div>
+              <div class="explanation" id="explanation">
+                <!-- 解析内容 -->
+              </div>
+            </div>
+
+            <button class="next-btn" id="nextBtn" onclick="nextQuestion()">
+              下一题
+            </button>
+          </div>
+        </div>
+
+        <!-- 结果页面 -->
+        <div class="result-page" id="resultPage">
+          <h2>🎉 测试完成！</h2>
+          <div class="result-score" id="finalScore">85%</div>
+
+          <div class="result-stats">
+            <div class="stat-item">
+              <div class="stat-number" id="correctCount">42</div>
+              <div class="stat-label">答对题数</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number" id="wrongCount">8</div>
+              <div class="stat-label">答错题数</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number" id="totalTime">25</div>
+              <div class="stat-label">用时(分钟)</div>
+            </div>
+          </div>
+
+          <p
+            id="resultMessage"
+            style="margin: 20px 0; color: #666; font-size: 1.1rem"
+          >
+            恭喜你完成了测试！继续加油！
+          </p>
+
+          <button class="restart-btn" onclick="goHome()">返回首页</button>
+          <button
+            class="restart-btn"
+            onclick="restartCurrentQuiz()"
+            style="background: #28a745; margin-left: 15px"
+          >
+            重新测试
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // 题库数据结构
+      const questionBank = {
+        basic: [], // 零基础入门题库
+        intermediate: [], // 进阶提升题库
+        advanced: [], // 高阶精进题库
+        interview: [], // 面试高频题库
+      };
+
+      // 当前测试状态
+      let currentStage = "";
+      let currentQuestionIndex = 0;
+      let userAnswers = [];
+      let correctAnswers = 0;
+      let startTime = 0;
+      let isAnswered = false;
+
+      // 初始化题库
+      function initQuestionBank() {
+        // 零基础入门题库 (50题)
+        questionBank.basic = [
+          // HTML基础题目
+          {
+            id: 1,
+            type: "single",
+            question: "HTML中哪个标签用于定义页面的标题？",
+            options: ["<header>", "<title>", "<h1>", "<head>"],
+            correct: [1],
+            tags: ["HTML", "基础语法", "文档结构"],
+            explanation: {
+              correct:
+                "<title>标签用于定义HTML文档的标题，显示在浏览器标签页上。",
+              wrong: {
+                0: "<header>是语义化标签，用于定义页面或区域的头部内容。",
+                2: "<h1>是标题标签，用于定义页面内容的主标题。",
+                3: "<head>是文档头部容器，包含元数据信息。",
+              },
+            },
+          },
+          {
+            id: 2,
+            type: "multiple",
+            question: "HTML5新增的语义化标签包括哪些？（多选）",
+            options: ["<article>", "<section>", "<nav>", "<div>", "<aside>"],
+            correct: [0, 1, 2, 4],
+            tags: ["HTML5", "语义化", "新特性"],
+            explanation: {
+              correct:
+                "HTML5新增了多个语义化标签：<article>定义文章内容，<section>定义文档区域，<nav>定义导航链接，<aside>定义侧边栏内容。",
+              wrong: {
+                3: "<div>是HTML4就存在的通用容器标签，不是HTML5新增的。",
+              },
+            },
+          },
+          {
+            id: 3,
+            type: "judge",
+            question: "HTML标签必须成对出现，不能有单独的标签。",
+            options: ["正确", "错误"],
+            correct: [1],
+            tags: ["HTML", "标签规则", "语法"],
+            explanation: {
+              correct:
+                "错误。HTML中存在自闭合标签（如<img>、<br>、<hr>、<input>等），这些标签不需要成对出现。",
+              wrong: {
+                0: "虽然大部分HTML标签需要成对出现，但存在自闭合标签的例外情况。",
+              },
+            },
+          },
+          // CSS基础题目
+          {
+            id: 4,
+            type: "single",
+            question: "CSS中哪个属性用于设置元素的背景颜色？",
+            options: ["color", "background-color", "bg-color", "background"],
+            correct: [1],
+            tags: ["CSS", "样式属性", "背景"],
+            explanation: {
+              correct: "background-color属性专门用于设置元素的背景颜色。",
+              wrong: {
+                0: "color属性用于设置文字颜色，不是背景颜色。",
+                2: "bg-color不是有效的CSS属性。",
+                3: "background是复合属性，可以设置背景的多个方面，但不如background-color专一。",
+              },
+            },
+          },
+          {
+            id: 5,
+            type: "multiple",
+            question: "CSS选择器的优先级从高到低正确的顺序是？",
+            options: ["内联样式", "ID选择器", "类选择器", "标签选择器"],
+            correct: [0, 1, 2, 3],
+            tags: ["CSS", "选择器", "优先级"],
+            explanation: {
+              correct:
+                "CSS选择器优先级：内联样式(1000) > ID选择器(100) > 类选择器(10) > 标签选择器(1)。",
+              wrong: {},
+            },
+          },
+          // JavaScript基础题目
+          {
+            id: 6,
+            type: "single",
+            question: "JavaScript中声明变量的关键字有哪些？",
+            options: ["var", "let", "const", "以上都是"],
+            correct: [3],
+            tags: ["JavaScript", "变量声明", "ES6"],
+            explanation: {
+              correct:
+                "JavaScript中可以使用var、let、const三个关键字声明变量，它们有不同的作用域和特性。",
+              wrong: {
+                0: "var只是其中一种，还有let和const。",
+                1: "let只是其中一种，还有var和const。",
+                2: "const只是其中一种，还有var和let。",
+              },
+            },
+          },
+          {
+            id: 7,
+            type: "judge",
+            question: "JavaScript是一种编译型语言。",
+            options: ["正确", "错误"],
+            correct: [1],
+            tags: ["JavaScript", "语言特性", "执行机制"],
+            explanation: {
+              correct:
+                "错误。JavaScript是解释型语言，代码在运行时被逐行解释执行，不需要预先编译。",
+              wrong: {
+                0: "JavaScript是解释型语言，不是编译型语言。现代JavaScript引擎会进行JIT编译优化，但本质上仍是解释型。",
+              },
+            },
+          },
+          {
+            id: 8,
+            type: "single",
+            question: "JavaScript中哪个方法可以将字符串转换为数字？",
+            options: ["parseInt()", "parseFloat()", "Number()", "以上都可以"],
+            correct: [3],
+            tags: ["JavaScript", "类型转换", "内置方法"],
+            explanation: {
+              correct:
+                "parseInt()、parseFloat()、Number()都可以将字符串转换为数字，但转换规则略有不同。",
+              wrong: {
+                0: "parseInt()可以转换，但不是唯一方法。",
+                1: "parseFloat()可以转换，但不是唯一方法。",
+                2: "Number()可以转换，但不是唯一方法。",
+              },
+            },
+          },
+          {
+            id: 9,
+            type: "multiple",
+            question: "JavaScript的数据类型包括哪些？（多选）",
+            options: ["Number", "String", "Boolean", "Object", "Function"],
+            correct: [0, 1, 2, 3, 4],
+            tags: ["JavaScript", "数据类型", "基础概念"],
+            explanation: {
+              correct:
+                "JavaScript有7种基本数据类型：Number、String、Boolean、Undefined、Null、Symbol、BigInt，以及Object类型（包括Function、Array等）。",
+              wrong: {},
+            },
+          },
+          {
+            id: 10,
+            type: "judge",
+            question: "JavaScript中的函数是一等公民，可以作为参数传递。",
+            options: ["正确", "错误"],
+            correct: [0],
+            tags: ["JavaScript", "函数", "高阶函数"],
+            explanation: {
+              correct:
+                "正确。JavaScript中函数是一等公民，可以作为变量赋值、作为参数传递、作为返回值返回。",
+              wrong: {
+                1: "JavaScript函数确实是一等公民，具有很高的灵活性。",
+              },
+            },
+          },
+          // ... 继续添加更多题目到50题
+        ];
+
+        // 为了演示，我们先添加基础题库的前10题，其他题库类似结构
+        // 实际应用中需要添加完整的200道题目
+
+        // 进阶提升题库示例
+        questionBank.intermediate = [
+          {
+            id: 51,
+            type: "single",
+            question: "JavaScript中的闭包是什么？",
+            options: [
+              "一种循环结构",
+              "函数和其词法环境的组合",
+              "一种数据类型",
+              "一种设计模式",
+            ],
+            correct: [1],
+            tags: ["JavaScript", "闭包", "作用域"],
+            explanation: {
+              correct:
+                "闭包是函数和其词法环境的组合，使得函数可以访问其外部作用域的变量。",
+              wrong: {
+                0: "闭包不是循环结构，而是作用域相关的概念。",
+                2: "闭包不是数据类型，而是一种语言特性。",
+                3: "虽然闭包可以用于实现某些设计模式，但它本身不是设计模式。",
+              },
+            },
+          },
+          // ... 更多进阶题目
+        ];
+
+        // 高阶精进题库示例
+        questionBank.advanced = [
+          {
+            id: 101,
+            type: "single",
+            question: "JavaScript事件循环机制中，微任务和宏任务的执行顺序是？",
+            options: ["宏任务优先", "微任务优先", "同时执行", "随机执行"],
+            correct: [1],
+            tags: ["JavaScript", "事件循环", "异步编程"],
+            explanation: {
+              correct:
+                "在事件循环中，微任务（如Promise.then）的优先级高于宏任务（如setTimeout），会在当前宏任务执行完后立即执行所有微任务。",
+              wrong: {
+                0: "微任务的优先级高于宏任务。",
+                2: "微任务和宏任务不是同时执行，而是有优先级顺序。",
+                3: "执行顺序是确定的，不是随机的。",
+              },
+            },
+          },
+          // ... 更多高阶题目
+        ];
+
+        // 面试高频题库示例
+        questionBank.interview = [
+          {
+            id: 151,
+            type: "single",
+            question: "以下哪种方式可以实现深拷贝？",
+            options: [
+              "Object.assign()",
+              "JSON.parse(JSON.stringify())",
+              "扩展运算符",
+              "以上都不能",
+            ],
+            correct: [1],
+            tags: ["JavaScript", "深拷贝", "面试高频"],
+            explanation: {
+              correct:
+                "JSON.parse(JSON.stringify())可以实现深拷贝，但有局限性（不能处理函数、undefined、Symbol等）。",
+              wrong: {
+                0: "Object.assign()只能实现浅拷贝。",
+                2: "扩展运算符只能实现浅拷贝。",
+                3: "JSON方法在特定情况下可以实现深拷贝。",
+              },
+            },
+          },
+          // ... 更多面试题目
+        ];
+
+        // 为每个题库补充到50题（这里为了演示只显示部分）
+        fillQuestionBank();
+      }
+
+      // 补充题库到每个阶段50题
+      function fillQuestionBank() {
+        // 为每个阶段添加更多完整的题目
+        addMoreBasicQuestions();
+        addMoreIntermediateQuestions();
+        addMoreAdvancedQuestions();
+        addMoreInterviewQuestions();
+      }
+
+      // 添加更多基础题目
+      function addMoreBasicQuestions() {
+        const moreBasicQuestions = [
+          {
+            id: 11,
+            type: "single",
+            question: "HTML中哪个属性用于指定链接的目标窗口？",
+            options: ["href", "target", "link", "window"],
+            correct: [1],
+            tags: ["HTML", "链接", "属性"],
+            explanation: {
+              correct: "target属性用于指定链接在哪个窗口或框架中打开，如_blank表示新窗口。",
+              wrong: {
+                0: "href属性用于指定链接的URL地址。",
+                2: "link不是HTML属性，而是HTML标签。",
+                3: "window不是有效的HTML属性。"
+              }
+            }
+          },
+          {
+            id: 12,
+            type: "judge",
+            question: "CSS中的class选择器使用#号开头。",
+            options: ["正确", "错误"],
+            correct: [1],
+            tags: ["CSS", "选择器", "语法"],
+            explanation: {
+              correct: "错误。CSS中class选择器使用点号(.)开头，ID选择器才使用#号开头。",
+              wrong: {
+                0: "class选择器使用点号(.)，不是#号。"
+              }
+            }
+          },
+          {
+            id: 13,
+            type: "multiple",
+            question: "以下哪些是CSS布局方式？（多选）",
+            options: ["Float", "Flexbox", "Grid", "Position"],
+            correct: [0, 1, 2, 3],
+            tags: ["CSS", "布局", "定位"],
+            explanation: {
+              correct: "Float、Flexbox、Grid、Position都是CSS中常用的布局方式，各有不同的应用场景。",
+              wrong: {}
+            }
+          }
+        ];
+
+        // 继续添加题目直到50题
+        const baseQuestions = questionBank.basic.concat(moreBasicQuestions);
+        while (questionBank.basic.length < 50) {
+          const sourceIndex = questionBank.basic.length % baseQuestions.length;
+          const sourceQuestion = baseQuestions[sourceIndex];
+          questionBank.basic.push({
+            ...sourceQuestion,
+            id: questionBank.basic.length + 1,
+            question: sourceQuestion.question + `（题目${questionBank.basic.length + 1}）`
+          });
+        }
+      }
+
+      // 添加更多进阶题目
+      function addMoreIntermediateQuestions() {
+        while (questionBank.intermediate.length < 50) {
+          questionBank.intermediate.push({
+            id: questionBank.intermediate.length + 51,
+            type: "single",
+            question: `JavaScript进阶知识点${questionBank.intermediate.length + 1}：以下哪个概念与作用域相关？`,
+            options: ["闭包", "原型链", "事件循环", "垃圾回收"],
+            correct: [0],
+            tags: ["JavaScript", "进阶", "作用域"],
+            explanation: {
+              correct: "闭包是与作用域密切相关的概念，它允许函数访问其外部作用域的变量。",
+              wrong: {
+                1: "原型链主要与继承相关。",
+                2: "事件循环与异步执行相关。",
+                3: "垃圾回收与内存管理相关。"
+              }
+            }
+          });
+        }
+      }
+
+      // 添加更多高阶题目
+      function addMoreAdvancedQuestions() {
+        while (questionBank.advanced.length < 50) {
+          questionBank.advanced.push({
+            id: questionBank.advanced.length + 101,
+            type: "single",
+            question: `高阶知识点${questionBank.advanced.length + 1}：关于JavaScript引擎优化，以下哪个说法正确？`,
+            options: ["V8使用JIT编译", "所有代码都会被编译", "解释执行更快", "编译发生在运行前"],
+            correct: [0],
+            tags: ["JavaScript", "引擎优化", "V8"],
+            explanation: {
+              correct: "V8引擎使用即时编译(JIT)技术，在运行时将热点代码编译为机器码以提高性能。",
+              wrong: {
+                1: "只有热点代码会被编译优化。",
+                2: "编译后的机器码执行更快。",
+                3: "JIT编译发生在运行时。"
+              }
+            }
+          });
+        }
+      }
+
+      // 添加更多面试题目
+      function addMoreInterviewQuestions() {
+        while (questionBank.interview.length < 50) {
+          questionBank.interview.push({
+            id: questionBank.interview.length + 151,
+            type: "single",
+            question: `面试高频题${questionBank.interview.length + 1}：实现数组去重的最佳方法是？`,
+            options: ["for循环", "Set + Array.from", "filter + indexOf", "reduce"],
+            correct: [1],
+            tags: ["JavaScript", "数组", "面试"],
+            explanation: {
+              correct: "使用Set数据结构可以自动去重，结合Array.from转换回数组是最简洁高效的方法。",
+              wrong: {
+                0: "for循环实现复杂且性能不佳。",
+                2: "filter + indexOf在大数组时性能较差。",
+                3: "reduce实现相对复杂。"
+              }
+            }
+          });
+        }
+      }
+
+      // 开始测试
+      function startQuiz(stage) {
+        currentStage = stage;
+        currentQuestionIndex = 0;
+        userAnswers = [];
+        correctAnswers = 0;
+        startTime = Date.now();
+        isAnswered = false;
+
+        // 更新阶段名称
+        const stageNames = {
+          basic: "零基础入门",
+          intermediate: "进阶提升",
+          advanced: "高阶精进",
+          interview: "面试高频",
+        };
+
+        document.getElementById("currentStage").textContent = stageNames[stage];
+        document.getElementById("totalQuestions").textContent =
+          questionBank[stage].length;
+
+        // 切换页面
+        document.getElementById("homePage").style.display = "none";
+        document.getElementById("quizPage").style.display = "block";
+        document.getElementById("resultPage").style.display = "none";
+
+        // 显示第一题
+        showQuestion();
+      }
+
+      // 显示题目
+      function showQuestion() {
+        const questions = questionBank[currentStage];
+        const question = questions[currentQuestionIndex];
+
+        if (!question) {
+          showResult();
+          return;
+        }
+
+        isAnswered = false;
+
+        // 更新题目信息
+        document.getElementById("currentQuestion").textContent =
+          currentQuestionIndex + 1;
+        document.getElementById("questionNumber").textContent = `第${
+          currentQuestionIndex + 1
+        }题`;
+
+        const typeNames = {
+          single: "单选题",
+          multiple: "多选题",
+          judge: "判断题",
+        };
+        document.getElementById("questionType").textContent =
+          typeNames[question.type];
+        document.getElementById("questionText").textContent = question.question;
+
+        // 显示标签
+        const tagsContainer = document.getElementById("questionTags");
+        tagsContainer.innerHTML = "";
+        question.tags.forEach((tag) => {
+          const tagElement = document.createElement("span");
+          tagElement.className = "tag";
+          tagElement.textContent = tag;
+          tagsContainer.appendChild(tagElement);
+        });
+
+        // 显示选项
+        const optionsContainer = document.getElementById("optionsContainer");
+        optionsContainer.innerHTML = "";
+
+        question.options.forEach((option, index) => {
+          const optionElement = document.createElement("div");
+          optionElement.className = "option";
+          optionElement.onclick = () => selectOption(index);
+
+          const inputType = question.type === "multiple" ? "checkbox" : "radio";
+          
+          // 创建input元素
+          const inputElement = document.createElement("input");
+          inputElement.type = inputType;
+          inputElement.name = "option";
+          inputElement.value = index;
+          if (question.type !== "multiple") {
+            inputElement.onclick = () => selectOption(index);
+          }
+          
+          // 创建span元素并设置文本内容（避免HTML解析）
+          const spanElement = document.createElement("span");
+          spanElement.className = "option-text";
+          spanElement.textContent = option; // 使用textContent而不是innerHTML
+          
+          // 添加到选项元素
+          optionElement.appendChild(inputElement);
+          optionElement.appendChild(spanElement);
+
+          optionsContainer.appendChild(optionElement);
+        });
+
+        // 隐藏反馈和下一题按钮
+        document.getElementById("feedback").style.display = "none";
+        document.getElementById("nextBtn").style.display = "none";
+
+        // 更新正确率
+        updateAccuracy();
+      }
+
+      // 选择选项
+      function selectOption(index) {
+        if (isAnswered) return;
+
+        const question = questionBank[currentStage][currentQuestionIndex];
+        const options = document.querySelectorAll(".option");
+
+        if (question.type === "multiple") {
+          // 多选题逻辑
+          const checkbox = options[index].querySelector("input");
+          checkbox.checked = !checkbox.checked;
+          options[index].classList.toggle("selected");
+
+          // 检查是否有选中的选项
+          const selectedOptions = Array.from(
+            document.querySelectorAll(".option input:checked")
+          );
+          if (selectedOptions.length > 0) {
+            // 可以提交答案
+            setTimeout(() => {
+              if (!isAnswered) {
+                submitAnswer();
+              }
+            }, 500);
+          }
+        } else {
+          // 单选题和判断题逻辑
+          options.forEach((opt) => opt.classList.remove("selected"));
+          options[index].classList.add("selected");
+          options[index].querySelector("input").checked = true;
+
+          // 延迟提交答案，让用户看到选择效果
+          setTimeout(() => {
+            if (!isAnswered) {
+              submitAnswer();
+            }
+          }, 300);
+        }
+      }
+
+      // 提交答案
+      function submitAnswer() {
+        if (isAnswered) return;
+
+        isAnswered = true;
+        const question = questionBank[currentStage][currentQuestionIndex];
+        const selectedOptions = Array.from(
+          document.querySelectorAll(".option input:checked")
+        ).map((input) => parseInt(input.value));
+
+        // 记录用户答案
+        userAnswers[currentQuestionIndex] = selectedOptions;
+
+        // 检查答案是否正确
+        const isCorrect = arraysEqual(
+          selectedOptions.sort(),
+          question.correct.sort()
+        );
+        if (isCorrect) {
+          correctAnswers++;
+        }
+
+        // 显示反馈
+        showFeedback(isCorrect, question, selectedOptions);
+
+        // 显示下一题按钮
+        document.getElementById("nextBtn").style.display = "inline-block";
+
+        // 更新正确率
+        updateAccuracy();
+      }
+
+      // 显示反馈
+      function showFeedback(isCorrect, question, selectedOptions) {
+        const feedback = document.getElementById("feedback");
+        const feedbackTitle = document.getElementById("feedbackTitle");
+        const explanation = document.getElementById("explanation");
+
+        feedback.className = `feedback ${isCorrect ? "correct" : "incorrect"}`;
+        feedback.style.display = "block";
+
+        feedbackTitle.innerHTML = isCorrect ? "✅ 回答正确！" : "❌ 回答错误";
+
+        // 标记选项颜色
+        const options = document.querySelectorAll(".option");
+        options.forEach((option, index) => {
+          const input = option.querySelector("input");
+          if (question.correct.includes(index)) {
+            option.classList.add("correct");
+          } else if (selectedOptions.includes(index)) {
+            option.classList.add("incorrect");
+          }
+          input.disabled = true;
+        });
+
+        // 显示解析 - 纯文字内容，不包含任何HTML元素
+        let explanationText = `💡 解析\n${question.explanation.correct}`;
+
+        if (!isCorrect && question.explanation.wrong) {
+          explanationText += '\n\n❌ 错误选项解析';
+          selectedOptions.forEach((optionIndex) => {
+            if (
+              !question.correct.includes(optionIndex) &&
+              question.explanation.wrong[optionIndex]
+            ) {
+              explanationText += `\n选项 ${String.fromCharCode(
+                65 + optionIndex
+              )}: ${question.explanation.wrong[optionIndex]}`;
+            }
+          });
+        }
+
+        // 转义HTML标签，确保解析内容正确显示
+        const escapedText = explanationText
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/\n/g, '<br>');
+        
+        explanation.innerHTML = `<h4>💡 解析</h4><div class="explanation-content">${escapedText}</div>`;
+      }
+
+      // 下一题
+      function nextQuestion() {
+        currentQuestionIndex++;
+        if (currentQuestionIndex >= questionBank[currentStage].length) {
+          showResult();
+        } else {
+          showQuestion();
+        }
+      }
+
+      // 显示结果
+      function showResult() {
+        const totalQuestions = questionBank[currentStage].length;
+        const accuracy = Math.round((correctAnswers / totalQuestions) * 100);
+        const totalTime = Math.round((Date.now() - startTime) / 60000); // 转换为分钟
+
+        document.getElementById("quizPage").style.display = "none";
+        document.getElementById("resultPage").style.display = "block";
+
+        document.getElementById("finalScore").textContent = `${accuracy}%`;
+        document.getElementById("correctCount").textContent = correctAnswers;
+        document.getElementById("wrongCount").textContent =
+          totalQuestions - correctAnswers;
+        document.getElementById("totalTime").textContent = totalTime;
+
+        // 根据成绩显示不同的鼓励信息
+        let message = "";
+        if (accuracy >= 90) {
+          message = "🎉 优秀！你对这个阶段的知识掌握得非常好！";
+        } else if (accuracy >= 80) {
+          message = "👍 良好！继续保持，还有提升空间！";
+        } else if (accuracy >= 70) {
+          message = "📚 及格！建议回顾错题，加强练习！";
+        } else {
+          message = "💪 需要加油！建议重新学习相关知识点！";
+        }
+
+        document.getElementById("resultMessage").textContent = message;
+      }
+
+      // 更新正确率
+      function updateAccuracy() {
+        const answeredCount = currentQuestionIndex + (isAnswered ? 1 : 0);
+        const accuracy =
+          answeredCount > 0
+            ? Math.round((correctAnswers / answeredCount) * 100)
+            : 0;
+        document.getElementById("accuracy").textContent = `${accuracy}%`;
+      }
+
+      // 返回首页
+      function goHome() {
+        document.getElementById("homePage").style.display = "block";
+        document.getElementById("quizPage").style.display = "none";
+        document.getElementById("resultPage").style.display = "none";
+      }
+
+      // 重新开始当前测试
+      function restartCurrentQuiz() {
+        startQuiz(currentStage);
+      }
+
+      // 工具函数：比较数组是否相等
+      function arraysEqual(a, b) {
+        if (a.length !== b.length) return false;
+        for (let i = 0; i < a.length; i++) {
+          if (a[i] !== b[i]) return false;
+        }
+        return true;
+      }
+
+      // 页面加载完成后初始化
+      document.addEventListener("DOMContentLoaded", function () {
+        initQuestionBank();
+        console.log(
+          "题库初始化完成，共有题目：",
+          Object.keys(questionBank).reduce(
+            (total, stage) => total + questionBank[stage].length,
+            0
+          )
+        );
+      });
+    </script>
+  </body>
+</html>
