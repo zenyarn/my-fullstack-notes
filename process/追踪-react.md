@@ -29,7 +29,7 @@
 | 18-事件绑定基础 | Part1-React核心基础 | ⬜ |
 | 19-事件对象与参数传递 | Part1-React核心基础 | ⬜ |
 | 20-合成事件系统 | Part1-React核心基础 | ⬜ |
-| 21-if-else条件渲染 | Part1-React核心基础 | ⬜ |
+| 21-if-else条件渲染 | Part1-React核心基础 | ✅ |
 | 22-三元运算符渲染 | Part1-React核心基础 | ⬜ |
 | 23-逻辑与运算符渲染 | Part1-React核心基础 | ⬜ |
 | 24-map方法渲染列表 | Part1-React核心基础 | ⬜ |
@@ -225,8 +225,8 @@
 | 06-useCallback函数缓存 | Part2-Hooks深入掌握 | ⬜ |
 | 07-React.memo组件缓存 | Part2-Hooks深入掌握 | ⬜ |
 | 08-性能优化实战对比 | Part2-Hooks深入掌握 | ⬜ |
-| 09-useRef-DOM引用 | Part2-Hooks深入掌握 | ⬜ |
-| 10-useRef保存可变值 | Part2-Hooks深入掌握 | ⬜ |
+| 09-useRef-DOM引用 | Part2-Hooks深入掌握 | ✅ |
+| 10-useRef保存可变值 | Part2-Hooks深入掌握 | ✅ |
 | 11-forwardRef与useImperativeHandle | Part2-Hooks深入掌握 | ⬜ |
 | 12-useReducer状态管理 | Part2-Hooks深入掌握 | ⬜ |
 | 13-useReducer与useState对比 | Part2-Hooks深入掌握 | ⬜ |
@@ -237,7 +237,7 @@
 | 18-useSyncExternalStore外部状态同步 | Part2-Hooks深入掌握 | ⬜ |
 | 19-useInsertionEffect-CSS-in-JS优化 | Part2-Hooks深入掌握 | ⬜ |
 | 20-useEffectEvent非响应式事件(实验性) | Part2-Hooks深入掌握 | ⬜ |
-| 20-自定义Hooks基础 | Part2-Hooks深入掌握 | ⬜ |
+| 20-自定义Hooks基础 | Part2-Hooks深入掌握 | ✅ |
 | 21-常用自定义Hooks(useLocalStorage-useDebounce等) | Part2-Hooks深入掌握 | ⬜ |
 | 22-自定义Hooks最佳实践 | Part2-Hooks深入掌握 | ⬜ |
 | 23-自定义Hooks库推荐(ahooks-react-use) | Part2-Hooks深入掌握 | ⬜ |
