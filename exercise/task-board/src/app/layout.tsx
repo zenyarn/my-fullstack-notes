@@ -17,22 +17,23 @@ export default function RootLayout({
     <html>
       <body className="bg-gray-50 text-gray-800 dark:bg-gray-900 dark:text-gray-100">
         <div>
-          <nav className="bg-white border-b border-gray-200 flex items-center space-x-6 px-6 py-3">
-            <span className="text-gray-900 font-bold text-lg mr-2">
+          <nav className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 flex items-center space-x-6 px-6 py-3">
+            <span className="text-gray-900 dark:text-white font-bold text-lg mr-2">
               TaskBoard
             </span>
             <Link
-              className="text-gray-500 hover:text-gray-900 transition-colors"
+              className="text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
               href={"/"}
             >
               首页
             </Link>
             <Link
-              className="text-gray-500 hover:text-gray-900 transition-colors"
+              className="text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
               href={"/board"}
             >
               看板
             </Link>
+            <div className="flex-1" />
             <ThemeToggle />
           </nav>
           <main className="p-6 max-w-6xl mx-auto">{children}</main>

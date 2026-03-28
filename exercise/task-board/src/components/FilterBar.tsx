@@ -24,7 +24,7 @@ export default function FilterBar() {
 
   return (
     <select
-      className="border border-gray-300 rounded-lg px-3 py-2 bg-white text-sm shadow-sm focus:border-blue-500 focus:outline-none"
+      className="border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 bg-white dark:bg-gray-800 dark:text-gray-100 text-sm shadow-sm focus:border-blue-500 focus:outline-none"
       name="status"
       onChange={(e) => setStatus(e.target.value)}
     >

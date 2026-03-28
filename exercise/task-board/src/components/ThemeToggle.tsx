@@ -18,6 +18,11 @@ export default function ThemeToggle() {
   };
 
   return (
-    <button onClick={handleClick}>{theme === "light" ? "暗色" : "亮色"}</button>
+    <button
+      className="text-sm px-3 py-1.5 rounded-lg bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
+      onClick={handleClick}
+    >
+      {theme === "light" ? "🌙 暗色" : "☀️ 亮色"}
+    </button>
   );
 }
