@@ -378,6 +378,62 @@ tips/                        — 新知识点参考文档
 
 ---
 
+### 第 13 步：UI 细节调整
+
+基于现有 Tailwind 工具类，不引入新依赖，全面调整视觉细节。详细记录见 `UI-REFINEMENT.md`。
+
+**主要改动：**
+
+- 全局：页面背景改为浅灰 `gray-50`，文字改为深灰 `gray-800`
+- 导航栏：深色背景 → 白底 + 底部边框线，新增品牌标识 "TaskBoard"
+- 侧边栏：`bg-gray-400` → `bg-gray-50` + 右侧边框线，链接加悬停效果
+- 看板列：新增彩色列头横幅（蓝=待办、琥珀=进行中、绿=已完成）+ 任务计数
+- 任务卡片：整张卡片可点击（去掉"详情"链接），加 `line-clamp-2` 限制描述行数
+- 详情页：卡片式布局，状态用彩色 Badge 显示，操作按钮改为柔和色调
+- 表单：卡片式布局，新增标题（新建/编辑），按钮文案语义化
+- 所有输入框/按钮：统一 `rounded-lg`、`shadow-sm`、`transition-colors`
+
+---
+
+### 第 14 步：暗色模式
+
+**14.1 Tailwind 暗色模式配置** ✅
+
+- `globals.css` 添加 `@custom-variant dark (&:where(.dark, .dark *));`
+- 采用 `class` 策略：通过 `<html>` 元素的 `dark` 类控制
+
+**14.2 ThemeToggle 组件** ✅
+
+- Client Component，用 `useState<Theme>` 记录当前主题
+- 点击时通过 `document.documentElement.classList` 添加/移除 `dark` 类
+- 放置在导航栏右侧（用 `flex-1` 撑开间距）
+
+**14.3 全组件 dark: 样式** ✅
+
+- 所有 11 个涉及样式的文件添加 `dark:` 变体
+- 背景层次：`gray-900`（页面）→ `gray-800`（容器）→ `gray-700`（卡片/输入框）
+- 文字层次：`white`（标题）→ `gray-100`（正文）→ `gray-300`（次要）
+- 彩色元素：深色底 + 浅色字（如 `bg-blue-900 text-blue-300`）
+- 列头彩色横幅保持不变，深色背景下更突出
+
+**新知识**：
+- `@custom-variant` 自定义 Tailwind 变体
+- `dark:` 前缀的工作原理：当祖先有 `.dark` 类时生效
+- `document.documentElement` 访问 `<html>` 元素
+
+---
+
+## 项目总结
+
+本项目从零搭建了一个完整的 Next.js 任务看板应用，涵盖了全栈开发的核心知识点：
+
+- **前端**：React Server/Client Components、App Router、Tailwind CSS、暗色模式
+- **后端**：Server Actions、Node.js fs/promises 数据持久化
+- **交互**：搜索防抖、URL 状态管理、表单验证、删除确认
+- **工程**：文件路由、嵌套布局、组件拆分、自定义 Hook
+
+---
+
 ## 常见错误总结
 
 | 错误 | 出现次数 | 原因 |
