@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
+import ThemeToggle from "@/components/ThemeToggle";
 
 export const metadata: Metadata = {
   title: "Task Board",
@@ -14,16 +15,25 @@ export default function RootLayout({
 }>) {
   return (
     <html>
-      <body>
+      <body className="bg-gray-50 text-gray-800 dark:bg-gray-900 dark:text-gray-100">
         <div>
           <nav className="bg-white border-b border-gray-200 flex items-center space-x-6 px-6 py-3">
-            <span className="text-gray-900 font-bold text-lg mr-2">TaskBoard</span>
-            <Link className="text-gray-500 hover:text-gray-900 transition-colors" href={"/"}>
+            <span className="text-gray-900 font-bold text-lg mr-2">
+              TaskBoard
+            </span>
+            <Link
+              className="text-gray-500 hover:text-gray-900 transition-colors"
+              href={"/"}
+            >
               首页
             </Link>
-            <Link className="text-gray-500 hover:text-gray-900 transition-colors" href={"/board"}>
+            <Link
+              className="text-gray-500 hover:text-gray-900 transition-colors"
+              href={"/board"}
+            >
               看板
             </Link>
+            <ThemeToggle />
           </nav>
           <main className="p-6 max-w-6xl mx-auto">{children}</main>
         </div>

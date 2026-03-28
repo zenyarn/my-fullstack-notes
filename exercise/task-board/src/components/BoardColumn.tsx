@@ -18,7 +18,9 @@ export default function BoardColumn({
 }) {
   return (
     <div className="flex-1 bg-white rounded-xl shadow-sm border border-gray-200">
-      <div className={`${headerColors[status]} text-white text-sm font-bold px-4 py-2 rounded-t-xl`}>
+      <div
+        className={`${headerColors[status]} text-white text-sm font-bold px-4 py-2 rounded-t-xl`}
+      >
         {title}
         <span className="ml-2 text-white/70">{tasks.length}</span>
       </div>
@@ -30,7 +32,9 @@ export default function BoardColumn({
             ))}
           </ul>
         ) : (
-          <p className="text-gray-400 text-center text-sm py-6">暂无任务，去创建一个吧</p>
+          <p className="text-gray-400 text-center text-sm py-6">
+            暂无任务，去创建一个吧
+          </p>
         )}
       </div>
     </div>
