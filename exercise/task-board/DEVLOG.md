@@ -38,6 +38,8 @@ src/
     SearchBar.tsx            — 搜索栏（Client Component，防抖 + URL 参数）
     FilterBar.tsx            — 筛选栏（Client Component，URL 参数）
     BoardColumn.tsx          — 看板列（Server Component）
+    DeleteButton.tsx         — 删除按钮（Client Component，confirm 确认）
+    ThemeToggle.tsx          — 主题切换按钮（Client Component，亮/暗模式）
 tips/                        — 新知识点参考文档
   node-fs.md                 — Node.js 文件读写 API
   server-actions.md          — Next.js Server Actions 用法
@@ -63,7 +65,9 @@ tips/                        — 新知识点参考文档
 | 9 | 添加搜索功能 | 自定义 Hook（useDebounce）、URL 参数、useRouter | ✅ |
 | 10 | 添加筛选功能 | URL 状态管理、组合过滤 | ✅ |
 | 11 | Tailwind CSS 样式 | Tailwind 安装配置与使用 | ✅ |
-| 12 | UI/UX 美化 | 表单验证、确认对话框、空状态引导、语义标签 | 🔧 进行中 |
+| 12 | UI/UX 美化 | 表单验证、确认对话框、空状态引导、语义标签 | ✅ |
+| 13 | UI 细节调整 | 色调统一、层次感、圆角/阴影/间距调整 | ✅ |
+| 14 | 暗色模式 | @custom-variant dark、class 策略、dark: 变体 | ✅ |
 
 ---
 
