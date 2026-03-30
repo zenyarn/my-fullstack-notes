@@ -147,3 +147,24 @@ This file provides guidance to Codex and other repository-aware coding agents wh
 - 若 `AGENTS.md` 与 `.claude/skills/fullstack-study-guide/SKILL.md` 内容出现分叉，应主动提醒并同步修正
 - 新增与学习流程、重点笔记规则、交流方式相关的要求时，应优先考虑是否需要同时更新这两份文档
 - 当用户新增进度追踪要求时，应优先把规则写入 `.claude/skills/fullstack-study-guide/SKILL.md`，并同步到 `AGENTS.md`
+
+<!-- context7 -->
+## Context7
+
+Use the `ctx7` CLI to fetch current documentation whenever the user asks about a library, framework, SDK, API, CLI tool, or cloud service -- even well-known ones like React, Next.js, Prisma, Express, Tailwind, Django, or Spring Boot. This includes API syntax, configuration, version migration, library-specific debugging, setup instructions, and CLI tool usage. Use even when you think you know the answer -- your training data may not reflect recent changes. Prefer this over web search for library docs.
+
+Do not use for: refactoring, writing scripts from scratch, debugging business logic, code review, or general programming concepts.
+
+### Steps
+
+1. Resolve library: `npx ctx7@latest library <name> "<user's question>"`
+2. Pick the best match (ID format: `/org/project`) by exact name match, description relevance, code snippet count, source reputation, and benchmark score. If results do not look right, try alternate names or rephrase the query.
+3. Fetch docs: `npx ctx7@latest docs <libraryId> "<user's question>"`
+4. Answer using the fetched documentation.
+
+You must call `library` first unless the user already provides a Context7-compatible ID in `/org/project` format. Use the user's full question as the query. Do not run more than 3 commands per question. Do not include sensitive information in queries.
+
+For version-specific docs, use `/org/project/version` from the `library` output, for example `/vercel/next.js/v14.3.0`.
+
+If a command fails with a quota error, inform the user and suggest `npx ctx7@latest login` or setting `CONTEXT7_API_KEY` for higher limits. Do not silently fall back to training data.
+<!-- context7 -->
